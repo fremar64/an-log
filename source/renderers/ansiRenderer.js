@@ -1,0 +1,56 @@
+var ansi = require('an-ansi');
+var formatDate = require('an-format-date');
+var levels = require('../lib/levels.js');
+var worker;
+
+if (typeof window ==='undefined') {
+  var cluster = require('clu'+'ster');
+  worker = cluster.worker;
+}
+
+function ansiRenderer(config, record) {
+  var prefix = record.name;
+  var output;
+  switch(record.level) {
+    case levels.DEBUG:
+      prefix = ansi.blue(prefix) + '+'+record.delay+'ms';
+      output = console.log;
+      break;
+
+    case levels.ERROR:
+      prefix = ansi.red(prefix);
+      output = console.error;
+      break;
+
+    case levels.WARNING:
+      prefix = ansi.yellow(prefix);
+      output = console.error;
+      break;
+
+    default:
+      prefix = ansi.green(prefix);
+      output = console.log;
+      break;
+  }
+  var args = record.args.slice(0);
+  if (record.level===levels.INFO && record.verb) {
+    args.unshift(ansi.magenta(record.verb));
+  }
+  args.unshift(prefix);
+  if (worker) {
+    args.unshift(ansi.blue(worker.id));
+  }
+  args.unshift(ansi.gray(formatDate(record.timestamp, '%d/%M %H:%m:%s')));
+  output.apply(console, args);
+}
+
+module.exports = {
+  name: 'ansiRenderer',
+  build: function(config) {
+    return (function(config) {
+      return function(log) {
+        ansiRenderer(config, log);
+      }
+    })(config);
+  }
+}

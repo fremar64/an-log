@@ -1,0 +1,21 @@
+{
+  "name": "an-log",
+  "version": "3.0.9",
+  "description": "A small logging system",
+  "main": "source/index.js",
+  "licenses": "proprietary",
+  "keywords": [
+    "logging",
+    "sysadmin",
+    "tools"
+  ],
+  "author": {
+    "name": "Yoran Brault",
+    "email": "yoran.brault@arnumeral.fr",
+    "url": "http://arnumeral.fr"
+  },
+  "dependencies": {
+    "an-ansi": "http://apm.arnumeral.fr/releases/node-an-ansi-2.0.4.tgz",
+    "an-format-date": "http://apm.arnumeral.fr/releases/node-an-format-date-2.0.2.tgz"
+  }
+}
