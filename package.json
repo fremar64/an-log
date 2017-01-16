@@ -4,6 +4,10 @@
   "description": "A small logging system",
   "main": "source/index.js",
   "licenses": "proprietary",
+  "repository": {
+    "type": "git",
+    "url": "git@src.sesamath.net:an-log"  
+  },
   "keywords": [
     "logging",
     "sysadmin",
