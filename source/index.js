@@ -57,6 +57,10 @@ function _log(config, level, args) {
 
 function config(data) {
   _config = data;
+  // faut effacer les loggers déjà enregistrés pour qu'ils se régénèrent au prochain appel
+  for (var loggerName in data) {
+    if (_loggers[loggerName]) delete _loggers[loggerName]
+  }
 }
 
 function _getConfig(name) {
