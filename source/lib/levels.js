@@ -13,7 +13,7 @@ var stringTolevel = {
 }
 
 levels.fromString = function(str) {
-  if (stringTolevel[str]) return stringTolevel[str];
+  if (stringTolevel.hasOwnProperty(str)) return stringTolevel[str];
   throw new Error('Niveau de log inconnu : '+str);
 }
 
