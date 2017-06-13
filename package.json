@@ -6,7 +6,7 @@
   "licenses": "proprietary",
   "repository": {
     "type": "git",
-    "url": "git@src.sesamath.net:an-log"  
+    "url": "git@src.sesamath.net:an-log"
   },
   "keywords": [
     "logging",
