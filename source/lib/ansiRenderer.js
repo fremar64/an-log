@@ -1,6 +1,6 @@
 var ansi = require('an-ansi');
 var formatDate = require('an-format-date');
-var levels = require('../lib/levels.js');
+var levels = require('./levels.js');
 var worker;
 
 if (typeof window ==='undefined') {

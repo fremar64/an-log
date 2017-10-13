@@ -1,6 +1,6 @@
 {
   "name": "an-log",
-  "version": "3.0.11",
+  "version": "3.0.12",
   "description": "A small logging system",
   "main": "source/index.js",
   "licenses": "proprietary",

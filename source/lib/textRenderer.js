@@ -1,4 +1,4 @@
-var levels = require('./../lib/levels.js');
+var levels = require('./levels.js');
 var formatDate = require('an-format-date');
 function textRenderer(config, record) {
   var args = record.args.slice(0);

@@ -1,4 +1,4 @@
-var levels = require('../lib/levels.js');
+var levels = require('./levels.js');
 function browserRenderer(config, record) {
   function label(color) {
     return 'background-color: '+color+'; padding: 0 5px; border-radius: 2px; color: #272727; border: 1px solid rbga(0,0,0,0.8)';
