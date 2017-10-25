@@ -20,6 +20,22 @@ var _loggers = {} // assure le singleton de chaque logger
 var _suitableRenderers = {}
 
 /**
+ * Retourne un logLevel valide
+ * @param {string|number} logLevel
+ * @return {number}
+ * @private
+ */
+function _cleanLogLevel (logLevel) {
+  if (typeof logLevel === 'number') {
+    return logLevel
+  } else if (typeof logLevel === 'string') {
+    return levels.fromString(logLevel)
+  }
+  _cry(new Error('logLevel n’accepte que des string ou number'), logLevel)
+  return levels.INFO
+}
+
+/**
  * Complète la conf avec le minimum requis (en prenant le 1er renderer dispo si y'en a aucun de précisé)
  * @param name
  * @private
@@ -29,21 +45,26 @@ function _completeConfig(name) {
   var _config = _configs[name]
   _config.name = name
   _ticks[name] = _getTick()
-  if (!_config.hasOwnProperty('logLevel')) _config.logLevel = levels.INFO
-
   // les renderers
   if (_config.renderer) {
     // on accepte la propriété au singulier
     _config.renderers = [_config.renderer]
     delete _config.renderer
   }
-  // on les build si y'en a
+  // si y'a un logLevel général pour ce channel on le vérifie
+  if (_config.hasOwnProperty('logLevel')) _config.logLevel = _cleanLogLevel(_config.logLevel)
+  // on build les renderers si y'en a
   if (_config.renderers) {
     _config.renderers = _config.renderers.map(function (rendererConfig) {
       if (typeof rendererConfig === 'function') {
         return rendererConfig // déjà buildé
       } else if (typeof rendererConfig === 'string') {
-        rendererConfig = {name: rendererConfig}
+        rendererConfig = {name: rendererConfig, logLevel: levels.INFO}
+      } else {
+        // un objet, on fixe logLevel
+        if (_config.hasOwnProperty('logLevel')) rendererConfig.logLevel = _cleanLogLevel(rendererConfig.logLevel)
+        else if (_config.hasOwnProperty('logLevel')) rendererConfig.logLevel = _config.logLevel
+        else rendererConfig.logLevel = levels.INFO
       }
       // on build
       if (_suitableRenderers[rendererConfig.name]) {
@@ -64,6 +85,7 @@ function _completeConfig(name) {
       break
     }
   }
+  console.log(`config ${name}`, _config)
 }
 
 /**
@@ -161,15 +183,27 @@ function config (data, channelName) {
 }
 
 /**
- * Modifie le niveau de log
- * @param channelName
- * @param logLevel
+ * Modifie le niveau de log (pour tous les renderers si c'est appelé sans rendererName ou après son build)
+ * @param {string} channelName
+ * @param {string|number} logLevel
+ * @param {string} [rendererName] En préciser un pour n'affecter que celui-là
  */
-function _setErrorLevel (channelName, logLevel) {
-  var _config = _getConfig(channelName)
-  if (typeof errorLevel === 'string') _config.logLevel = levels.fromString(logLevel)
-  else if (typeof errorLevel === 'number') _config.logLevel = logLevel
-  else return _cry(new Error('setErrorLevel n’accepte que des string ou number'))
+function _setLogLevel (channelName, logLevel, rendererName) {
+  if (typeof logLevel === 'string') logLevel = levels.fromString(logLevel)
+  else if (typeof logLevel !== 'number') return _cry(new Error('setLogLevel wants string or number'))
+  const _config = _getConfig(channelName)
+  if (rendererName) {
+    const renderer = _config.renderers.find(r => r.name === rendererName)
+    if (!renderer) return _cry(new Error(`Aucun renderer ${rendererName}`))
+    if (renderer.logLevel) {
+      renderer.logLevel = logLevel
+    } else {
+      if (_config.renderers.length > 1) _log(channelName, levels.WARNING, `renderer ${rendererName} already built, setting logLevel ${logLevel} to all renderers`)
+      _configs[channelName].logLevel = logLevel
+    }
+  } else {
+    _configs[channelName].logLevel = logLevel
+  }
 }
 
 /**
@@ -202,8 +236,8 @@ function getLogger(name, configOptions) {
   logger.error = function () {
     _log(name, levels.ERROR, _args(arguments))
   }
-  logger.setErrorLevel = function (logLevel) {
-    _setErrorLevel(name, logLevel)
+  logger.setLogLevel = function (logLevel) {
+    _setLogLevel(name, logLevel)
   }
   _loggers[name] = logger
 
@@ -225,6 +259,7 @@ module.exports = getLogger
  * @property {function} info Log si info actif
  * @property {function} error Log si error actif
  * @property {function} warning Log si warning actif
+ * @property {function} setLogLevel
  * @property {an-logger-configurator} config
  * @param {*} Nombre variable d'arguments à passer aux renderers configurés pour ce channel
  */
