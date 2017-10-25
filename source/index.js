@@ -34,7 +34,7 @@ function _completeConfig(name) {
   // les renderers
   if (_config.renderer) {
     // on accepte la propriété au singulier
-    _config.renderers = [ _config.renderer ]
+    _config.renderers = [_config.renderer]
     delete _config.renderer
   }
   // on les build si y'en a
@@ -175,9 +175,10 @@ function _setErrorLevel (channelName, logLevel) {
 /**
  * Retourne le logger pour un channel
  * @param {string} name Le channel de log voulu
+ * @param {an-logger-config} configOptions
  * @returns {an-logger}
  */
-function getLogger(name) {
+function getLogger(name, configOptions) {
   function logger () {
     _log(name, levels.INFO, _args(arguments))
   }
@@ -185,13 +186,17 @@ function getLogger(name) {
   // s'il existe pour ce channel on le retourne
   if (_loggers[name]) return _loggers[name]
   // sinon on le construit
+  if (configOptions) config(configOptions, name)
+  logger.config = function (configOptions) {
+    config(configOptions, name)
+  }
   logger.debug = function () {
     _log(name, levels.DEBUG, _args(arguments))
   }
   logger.info = function () {
     _log(name, levels.INFO, _args(arguments))
   }
-  logger.warning = function () {
+  logger.warn = function () {
     _log(name, levels.WARNING, _args(arguments))
   }
   logger.error = function () {
@@ -215,6 +220,7 @@ module.exports = getLogger
  * (modifier les has* ne change rien, pour changer le logLevel il faut appeler config)
  * @typedef an-logger
  * @type function
+ * @property {function} config Pour modifier la config de ce logger
  * @property {function} debug Log si debug actif
  * @property {function} info Log si info actif
  * @property {function} error Log si error actif
@@ -222,9 +228,36 @@ module.exports = getLogger
  * @property {an-logger-configurator} config
  * @param {*} Nombre variable d'arguments à passer aux renderers configurés pour ce channel
  */
-
+/**
+ * Configure un logger
+ * @typedef an-logger-configurator
+ * @type function
+ * @param {an-logger-config}
+ */
+/**
+ * Objet pour configurer un logger
+ * @typedef an-logger-config
+ * @type Object
+ * @property {rendererConfig} [renderer]
+ * @property {rendererConfig[]} [renderers] idem en array (ignoré si renderer fourni)
+ */
+/**
+ * @typedef rendererConfig
+ * @type Object
+ * @property {string} name ansi|browser|cordova|file|remote|text
+ * @property {string|number} [logLevel=info]
+ * @property {string} [target] le nom du fichier pour le renderer file
+ */
 /**
  * Configure tous les loggers
- * @typedef an-logger-configurator
- * @param {an-logger-config}
+ * @typedef an-loggers-configurator
+ * @type function
+ * @param {an-loggers-config}
+ */
+/**
+ * Objet pour configurer les loggers (même ceux qui ne sont pas encore instanciés)
+ * Les clés sont les noms des loggers, la valeur un objet an-logger-config
+ * @typedef an-loggers-config
+ * @type Object
+ * @property {an-logger-config} nomDuLogger
  */
