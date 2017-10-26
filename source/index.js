@@ -26,6 +26,7 @@ var _suitableRenderers = {}
  * @private
  */
 function _cleanLogLevel (logLevel) {
+  if (!logLevel) return levels.INFO
   if (typeof logLevel === 'number') {
     return logLevel
   } else if (typeof logLevel === 'string') {
