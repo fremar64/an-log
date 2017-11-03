@@ -173,10 +173,13 @@ function _log (name, level, args) {
  */
 function config (data, channelName) {
   if (channelName) {
+    // on accepte ansi ou ansiRenderer
+    if (!/Renderer$/.test(channelName)) channelName += 'Renderer'
     _configs[channelName] = data
     _completeConfig(channelName)
   } else {
     for (channelName in data) {
+      if (!/Renderer$/.test(channelName)) channelName += 'Renderer'
       config(data[channelName], channelName)
     }
   }
