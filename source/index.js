@@ -86,7 +86,6 @@ function _completeConfig(name) {
       break
     }
   }
-  console.log(`config ${name}`, _config)
 }
 
 /**
@@ -192,9 +191,9 @@ function config (data, channelName) {
 function _setLogLevel (channelName, logLevel, rendererName) {
   if (typeof logLevel === 'string') logLevel = levels.fromString(logLevel)
   else if (typeof logLevel !== 'number') return _cry(new Error('setLogLevel wants string or number'))
-  const _config = _getConfig(channelName)
+  var _config = _getConfig(channelName)
   if (rendererName) {
-    const renderer = _config.renderers.find(r => r.name === rendererName)
+    var renderer = _config.renderers.find(r => r.name === rendererName)
     if (!renderer) return _cry(new Error(`Aucun renderer ${rendererName}`))
     if (renderer.logLevel) {
       renderer.logLevel = logLevel
