@@ -18,7 +18,7 @@ function fileRenderer(config, record) {
   config.logFile.write(args.join(' ')+'\n');
 }
 module.exports = {
-  name: 'fileRenderer',
+  name: 'file',
   build: function(config) {
     if (!config || !config.target) return function () {}
     return (function(config) {

@@ -10,7 +10,7 @@ function cordovaRenderer(config, record) {
 }
 
 module.exports = {
-  name: 'cordovaRenderer',
+  name: 'cordova',
   build: function(config) {
     return (function(config) {
       return function(log) {

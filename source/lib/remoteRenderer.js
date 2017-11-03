@@ -9,7 +9,7 @@ function remoteRenderer(config, record) {
 }
 
 module.exports = {
-  name: 'remoteRenderer',
+  name: 'remote',
   build: function(config) {
     return (function(config) {
       return function(log) {

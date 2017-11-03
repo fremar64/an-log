@@ -36,7 +36,7 @@ function browserRenderer(config, record) {
   console.log.apply(console, args);
 }
 module.exports = {
-  name: 'browserRenderer',
+  name: 'browser',
   build: function(config) {
     return (function(config) {
       return function(log) {

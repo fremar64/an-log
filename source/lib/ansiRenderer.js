@@ -47,7 +47,7 @@ function ansiRenderer(config, record) {
 }
 
 module.exports = {
-  name: 'ansiRenderer',
+  name: 'ansi',
   build: function (config) {
     // on garde le dynamisme sur config
     return function(log) {

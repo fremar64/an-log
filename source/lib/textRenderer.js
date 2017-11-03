@@ -21,7 +21,7 @@ function textRenderer(config, record) {
 }
 
 module.exports = {
-  name: 'textRenderer',
+  name: 'text',
   build: function(config) {
     return (function(config) {
       return function(log) {
