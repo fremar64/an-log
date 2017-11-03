@@ -198,7 +198,7 @@ function _setLogLevel (channelName, logLevel, rendererName) {
     if (renderer.logLevel) {
       renderer.logLevel = logLevel
     } else {
-      if (_config.renderers.length > 1) _log(channelName, levels.WARNING, 'renderer ' + rendererName + ' already built, setting logLevel ${logLevel} to all renderers')
+      if (_config.renderers.length > 1) _log(channelName, levels.WARNING, 'renderer ' + rendererName + ' already built, setting logLevel ' + logLevel + ' to all renderers')
       _configs[channelName].logLevel = logLevel
     }
   } else {
