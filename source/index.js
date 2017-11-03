@@ -193,7 +193,7 @@ function _setLogLevel (channelName, logLevel, rendererName) {
   else if (typeof logLevel !== 'number') return _cry(new Error('setLogLevel wants string or number'))
   var _config = _getConfig(channelName)
   if (rendererName) {
-    var renderer = _config.renderers.find(r => r.name === rendererName)
+    var renderer = _config.renderers.find(function (r) { return r.name === rendererName })
     if (!renderer) return _cry(new Error(`Aucun renderer ${rendererName}`))
     if (renderer.logLevel) {
       renderer.logLevel = logLevel
