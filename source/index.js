@@ -5,12 +5,12 @@ var _cry = internals.cry
 var _args = internals.argsToArray
 // liste des renderers existants
 var _renderers = {
-  ansi: require('./lib/ansiRenderer'),
-  text: require('./lib/textRenderer'),
-  file: require('./lib/fileRenderer'),
-  cordova: require('./lib/cordovaRenderer'),
-  browser: require('./lib/browserRenderer'),
-  remote: require('./lib/remoteRenderer')
+  ansiRenderer: require('./lib/ansiRenderer'),
+  textRenderer: require('./lib/textRenderer'),
+  fileRenderer: require('./lib/fileRenderer'),
+  cordovaRenderer: require('./lib/cordovaRenderer'),
+  browserRenderer: require('./lib/browserRenderer'),
+  remoteRenderer: require('./lib/remoteRenderer')
 }
 // var globales avec le channelName en clé
 var _ticks = {}
@@ -217,6 +217,9 @@ function getLogger(name, configOptions) {
     _log(name, levels.INFO, _args(arguments))
   }
   if (!name || typeof name !== 'string') return _cry(new Error('logger name is mandatory'))
+  // on accepte ansi ou ansiRenderer
+  if (!/Renderer$/.test(name)) name += 'Renderer'
+
   // s'il existe pour ce channel on le retourne
   if (_loggers[name]) return _loggers[name]
   // sinon on le construit
