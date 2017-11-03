@@ -179,7 +179,6 @@ function config (data, channelName) {
     _completeConfig(channelName)
   } else {
     for (channelName in data) {
-      if (!/Renderer$/.test(channelName)) channelName += 'Renderer'
       config(data[channelName], channelName)
     }
   }
