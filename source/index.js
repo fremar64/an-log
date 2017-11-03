@@ -194,11 +194,11 @@ function _setLogLevel (channelName, logLevel, rendererName) {
   var _config = _getConfig(channelName)
   if (rendererName) {
     var renderer = _config.renderers.find(function (r) { return r.name === rendererName })
-    if (!renderer) return _cry(new Error(`Aucun renderer ${rendererName}`))
+    if (!renderer) return _cry(new Error('Aucun renderer ' + rendererName))
     if (renderer.logLevel) {
       renderer.logLevel = logLevel
     } else {
-      if (_config.renderers.length > 1) _log(channelName, levels.WARNING, `renderer ${rendererName} already built, setting logLevel ${logLevel} to all renderers`)
+      if (_config.renderers.length > 1) _log(channelName, levels.WARNING, 'renderer ' + rendererName + ' already built, setting logLevel ${logLevel} to all renderers')
       _configs[channelName].logLevel = logLevel
     }
   } else {
