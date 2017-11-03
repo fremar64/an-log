@@ -120,6 +120,8 @@ function _initialize () {
     var tty = require('tty')
     if (tty.isatty(1) || process.env.LOG_COLORS === 'true') {
       _suitableRenderers.ansi = _renderers.ansi
+    } else {
+      _suitableRenderers.ansi = _renderers.text
     }
     _suitableRenderers.text = _renderers.text
     _suitableRenderers.file = _renderers.file
