@@ -10,7 +10,7 @@ if (typeof window ==='undefined') {
 
 function ansiRenderer(config, record) {
   var prefix = record.name;
-  const currentLogLevel = config.logLevel || levels.INFO
+  var currentLogLevel = config.logLevel || levels.INFO
   if (record.level && record.level > currentLogLevel) return
   var output;
   switch(record.level) {
