@@ -17,7 +17,7 @@ var _ticks = {}
 var _configs = {}
 var _loggers = {} // assure le singleton de chaque logger
 // liste des renderers utilisable dans notre contexte d'exécution
-var _suitableRenderers = {}
+var _suitableRenderers
 
 /**
  * Retourne un logLevel valide
@@ -26,12 +26,8 @@ var _suitableRenderers = {}
  * @private
  */
 function _cleanLogLevel (logLevel) {
-  if (!logLevel) return levels.INFO
-  if (typeof logLevel === 'number') {
-    return logLevel
-  } else if (typeof logLevel === 'string') {
-    return levels.fromString(logLevel)
-  }
+  if (typeof logLevel === 'number') return logLevel
+  else if (typeof logLevel === 'string') return levels.fromString(logLevel)
   _cry(new Error('logLevel n’accepte que des string ou number'), logLevel)
   return levels.INFO
 }
@@ -63,7 +59,7 @@ function _completeConfig(name) {
         rendererConfig = {name: rendererConfig, logLevel: levels.INFO}
       } else {
         // un objet, on fixe logLevel
-        if (_config.hasOwnProperty('logLevel')) rendererConfig.logLevel = _cleanLogLevel(rendererConfig.logLevel)
+        if (rendererConfig.hasOwnProperty('logLevel')) rendererConfig.logLevel = _cleanLogLevel(rendererConfig.logLevel)
         else if (_config.hasOwnProperty('logLevel')) rendererConfig.logLevel = _config.logLevel
         else rendererConfig.logLevel = levels.INFO
       }
@@ -113,6 +109,8 @@ function _getTick() {
  * @private
  */
 function _initialize () {
+  if (_suitableRenderers) return // déjà initialisé
+  _suitableRenderers = {}
   if (typeof window !== 'undefined') {
     if (typeof console.table === 'undefined') _suitableRenderers.cordova = _renderers.cordova
     else _suitableRenderers.browser = _renderers.browser
