@@ -1,6 +1,6 @@
 {
   "name": "an-log",
-  "version": "3.1.5",
+  "version": "3.1.6",
   "description": "A small logging system",
   "main": "source/index.js",
   "licenses": "proprietary",
@@ -19,7 +19,7 @@
     "url": "http://arnumeral.fr"
   },
   "dependencies": {
-    "an-ansi": "git://src.sesamath.net/an-ansi#369cba2",
-    "an-format-date": "git://src.sesamath.net/an-format-date#a76218a"
+    "an-ansi": "git://src.sesamath.net/an-ansi#2.0.4",
+    "an-format-date": "git://src.sesamath.net/an-format-date#2.0.2"
   }
 }
