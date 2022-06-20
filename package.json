@@ -1,12 +1,12 @@
 {
   "name": "an-log",
-  "version": "3.1.6",
+  "version": "3.1.7",
   "description": "A small logging system",
   "main": "source/index.js",
   "licenses": "proprietary",
   "repository": {
-    "type": "git",
-    "url": "git@src.sesamath.net:an-log"
+    "type": "git+ssh",
+    "url": "gitlab@git.sesamath.net:sesamath/an-log.git"
   },
   "keywords": [
     "logging",
