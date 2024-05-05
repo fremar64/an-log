@@ -155,6 +155,8 @@ function _log (name, level, args) {
   } else if (record.level === levels.ERROR) {
     // on remplace l'argument par sa propriété stack s'il en a une
     for(var i = 0; i < args.length; i++) {
+      // si c'est une erreur avec une cause, c'est la cause qui nous intéresse
+      while (args[i] && args[i].cause) args[i] = args[i].cause
       if (args[i] && args[i].stack) record.args[i] = args[i].stack
     }
   }
