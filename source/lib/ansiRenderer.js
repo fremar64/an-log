@@ -8,6 +8,11 @@ if (typeof window ==='undefined') {
   worker = cluster.worker;
 }
 
+/**
+ * Un renderer text qui colore la sortie suivant le level
+ * @param config
+ * @param record
+ */
 function ansiRenderer(config, record) {
   var prefix = record.name;
   var currentLogLevel = config.logLevel || levels.INFO

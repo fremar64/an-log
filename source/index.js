@@ -41,17 +41,36 @@ function _completeConfig(name) {
   if (!_configs[name]) _configs[name] = {}
   var _config = _configs[name]
   _config.name = name
-  _ticks[name] = _getTick()
+  _ticks[name] = Date.now()
+
   // les renderers
+  // on accepte la propriété au singulier
   if (_config.renderer) {
-    // on accepte la propriété au singulier
     _config.renderers = [_config.renderer]
     delete _config.renderer
   }
+
   // si y'a un logLevel général pour ce channel on le vérifie
   if (_config.hasOwnProperty('logLevel')) _config.logLevel = _cleanLogLevel(_config.logLevel)
+
   // on build les renderers si y'en a
   if (_config.renderers) {
+    // si on est pas dans un contexte nodeJs avec stdout tty,
+    // on remplace le renderer ansi par un renderer text
+    // (inutile d'ajouter les préfixes colorés si c'est pas pour un écran)
+    if (globalThis.process?.stdout?.isTTY && _config.renderers.some(r => r.name === 'ansi')) {
+      if (_config.renderers.some(r => r.name === 'text')) {
+        // on vire le renderer ansi, mais c'est bizarre…
+        console.warn(`an-log: le channel ${name} a un renderer ansi et un autre text, on est dans un contexte sans tty on vire le renderere ansi`)
+        _config.renderers = _config.renderers.filter(r => r.name !== 'ansi')
+      } else {
+        // on remplace
+        for (const r of _config.renderers) {
+          if (r.name === 'ansi') r.name = 'text'
+        }
+      }
+    }
+
     _config.renderers = _config.renderers.map(function (rendererConfig) {
       if (typeof rendererConfig === 'function') {
         return rendererConfig // déjà buildé
@@ -96,15 +115,6 @@ function _getConfig(name) {
 }
 
 /**
- * Retourne un timestamp (getTime de la date courante)
- * @returns {number}
- * @private
- */
-function _getTick() {
-  return (new Date()).getTime()
-}
-
-/**
  * Initialise _renderers et _suitableRenderers
  * @private
  */
@@ -141,7 +151,7 @@ function _log (name, level, args) {
   var _config = _getConfig(name)
   if (_config.logLevel < level) return
   if (!_config.renderers.length) return _cry('No log renderer available for', name, 'with', args)
-  var newTick = _getTick()
+  var newTick = Date.now()
   var record = {
     timestamp: new Date(),
     delay: newTick - _ticks[name],
