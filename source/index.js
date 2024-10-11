@@ -58,7 +58,9 @@ function _completeConfig(name) {
     // si on est pas dans un contexte nodeJs avec stdout tty,
     // on remplace le renderer ansi par un renderer text
     // (inutile d'ajouter les préfixes colorés si c'est pas pour un écran)
-    if (globalThis.process?.stdout?.isTTY && _config.renderers.some(r => r.name === 'ansi')) {
+    // if (globalThis.process?.stdout?.isTTY && _config.renderers.some(r => r.name === 'ansi')) {
+    // webpack plante sur la ligne précédente, on revient à l'ancienne
+    if (globalThis.process && globalThis.process.stdout && globalThis.process.stdout.isTTY && _config.renderers.some(r => r.name === 'ansi')) {
       if (_config.renderers.some(r => r.name === 'text')) {
         // on vire le renderer ansi, mais c'est bizarre…
         console.warn(`an-log: le channel ${name} a un renderer ansi et un autre text, on est dans un contexte sans tty on vire le renderere ansi`)
