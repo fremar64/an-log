@@ -1,4 +1,6 @@
+# le lock pnpm ne doit pas être dans le repo (il peut comporter des refs à un workspace)
+pnpm-lock.yaml
+
 node_modules
 npm-debug.log
-package.local-extras.json
 .idea
